@@ -42,6 +42,10 @@ pytest -m integration
 
 ### Updating dependencies
 
+Before merging a Dependabot pip update, regenerate and commit both lockfiles
+using the following commands in order. Dependabot uses `pip-compile`, which
+may omit pins needed on other platforms or Python versions.
+
 ```sh
 uv pip compile --upgrade --universal --python-version 3.10 --generate-hashes requirements.in -o requirements.txt
 uv pip compile --upgrade --universal --python-version 3.10 --generate-hashes requirements-dev.in -o requirements-dev.txt

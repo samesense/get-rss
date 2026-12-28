@@ -1,5 +1,6 @@
 version: 2
 updates:
+  # Before merging pip updates, regenerate both universal locks as described in README.md.
   - package-ecosystem: pip
     directory: /
     schedule:
