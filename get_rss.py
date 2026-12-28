@@ -1,6 +1,6 @@
 import click
 import requests
-from smolagents import CodeAgent, HfApiModel, tool
+from smolagents import CodeAgent, InferenceClientModel, tool
 
 import get_site
 
@@ -26,7 +26,6 @@ def url_exists(url: str) -> bool:
 
     Args:
         url: The URL to check.
-        timeout: Timeout in seconds for the request.
 
     Returns:
         bool: True if the URL exists, False otherwise.
@@ -42,7 +41,7 @@ def url_exists(url: str) -> bool:
 
 
 def get_rss(url: str, model: str):
-    model = HfApiModel(model_id=model)
+    model = InferenceClientModel(model_id=model)
     agent = CodeAgent(
         tools=[download_website, url_exists],
         model=model,
