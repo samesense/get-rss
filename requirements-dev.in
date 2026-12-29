@@ -1,0 +1,4 @@
+# Keep runtime versions aligned with the production lockfile.
+-c requirements.txt
+-r requirements.in
+pytest>=9.2.0,<10
