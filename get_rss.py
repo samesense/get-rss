@@ -1,3 +1,8 @@
+import sys
+
+if sys.version_info < (3, 12):
+    raise SystemExit("get-rss requires Python 3.12 or newer.")
+
 import click
 import requests
 from smolagents import CodeAgent, InferenceClientModel, tool

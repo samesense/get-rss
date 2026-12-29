@@ -6,10 +6,10 @@ Here's a python script to find the RSS url on any journal website. It leverages 
 
 ### Install
 
-Python 3.10 or newer is required. Install the locked runtime dependencies:
+Python 3.12 or newer is required. Install the locked runtime dependencies:
 
 ```sh
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --require-hashes -r requirements.txt
 playwright install firefox
@@ -47,8 +47,8 @@ using the following commands in order. Dependabot uses `pip-compile`, which
 may omit pins needed on other platforms or Python versions.
 
 ```sh
-uv pip compile --upgrade --universal --python-version 3.10 --generate-hashes requirements.in -o requirements.txt
-uv pip compile --upgrade --universal --python-version 3.10 --generate-hashes requirements-dev.in -o requirements-dev.txt
+uv pip compile --upgrade --universal --python-version 3.12 --generate-hashes requirements.in -o requirements.txt
+uv pip compile --upgrade --universal --python-version 3.12 --generate-hashes requirements-dev.in -o requirements-dev.txt
 ```
 
 The current Pillow release (13.0.0), required by smolagents, remains affected by

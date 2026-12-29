@@ -68,3 +68,15 @@ def test_current_smolagents_api_can_construct_agent():
     )
     assert "download_website" in agent.tools
     assert "url_exists" in agent.tools
+
+
+@pytest.mark.parametrize("version", [(3, 10, 16), (3, 11, 11)])
+def test_cli_rejects_unsupported_python_before_loading_dependencies(monkeypatch, version):
+    import runpy
+    import sys
+    from pathlib import Path
+
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "version_info", version)
+        with pytest.raises(SystemExit, match="requires Python 3.12 or newer"):
+            runpy.run_path(str(Path(get_rss.__file__)))
